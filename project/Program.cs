@@ -2,28 +2,25 @@ using System;
 
 namespace SimpleApp
 {
-    class Program
+    public class Program
     {
-        static void Main(string[] args)
+        static void Main(string[] args)   // сигнатура исправлена на string[]
         {
-            // Вывод текста на экран
-            Console.WriteLine("Привет! Как тебя зовут?");
-            
-            // Чтение ввода пользователя
-            string name = Console.ReadLine();
-            
-            // Вывод имени в консоль
-            Console.WriteLine($"Рад познакомиться, {name}!");
+            // конвертируем строковые аргументы в числа
+            int[] numbers = new int[args.Length];
+            for (int i = 0; i < args.Length; i++)
+            {
+                if (!int.TryParse(args[i], out numbers[i]))
+                {
+                    Console.WriteLine($"Ошибка: '{args[i]}' не число.");
+                    return;
+                }
+            }
 
-            // Базовая математика
-            int a = 5;
-            int b = 10;
-            int sum = a + b;
+            // используем метод из отдельного класса
+            var result = ArrayAnalyzer.Analyze(numbers);
 
-            Console.WriteLine($"Сумма чисел {a} и {b} равна: {sum}");
-            
-            // Задержка экрана (чтобы консоль не закрывалась сразу)
-            Console.ReadLine();
+            Console.WriteLine($"Sum:{result.negSum}, Count:{result.posCount}");
         }
     }
 }
